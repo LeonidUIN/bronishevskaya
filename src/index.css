@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Island Moments", cursive;
+  --font-jost: "Jost", sans-serif;
+  --font-sofia: "Sofia Sans", sans-serif;
+
+  --color-brand-red: #6F0809;
+  --color-brand-dark: #1A0505;
+  --color-brand-gold: #C5A059;
+  --color-brand-bg: #FDFBF7;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-dark font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Island+Moments&family=Jost:wght@300;400;500;600;700&family=Sofia+Sans:wght@300;400;500;600;700&family=Ubuntu:wght@300;400;500;700&display=swap');
+
+.paper-texture {
+  background-image: url('https://cdn.prod.website-files.com/62c69397541d657b2a32be26/69b3dad89e361e9cd331e1e7_paper-texture%201.avif');
+  background-size: cover;
+  background-blend-mode: multiply;
+}
+
+.hero-gradient {
+  background: linear-gradient(180deg, rgba(26, 5, 5, 0) 0%, rgba(26, 5, 5, 0.8) 100%);
+}
+
+.checkbox-custom:checked + label::before {
+  background-color: #6F0809;
+  border-color: #6F0809;
+}
+
+.checkbox-custom + label::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #6F0809;
+  margin-right: 12px;
+  vertical-align: middle;
+  transition: all 0.2s;
+}
+
+.timer-item {
+  @apply flex flex-col items-center justify-center bg-white/10 backdrop-blur-sm rounded-lg p-2 min-w-[60px];
+}
+
+.timer-counter {
+  @apply text-2xl font-bold;
+}
+
+.timer-label {
+  @apply text-[10px] uppercase tracking-wider opacity-70;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-brand-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-red/20 rounded-full hover:bg-brand-red/40 transition-colors;
+}
